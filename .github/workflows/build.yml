@@ -1,0 +1,26 @@
+name: Build ChatGuard
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o ChatGuard-source-updated.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.1'
+      - run: gradle clean build --no-daemon --stacktrace
+      - run: |
+          mkdir out
+          cp build/libs/ChatGuard-1.0.?.jar out/ChatGuard.jar
+          unzip -p out/ChatGuard.jar fabric.mod.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChatGuard
+          path: out/ChatGuard.jar
