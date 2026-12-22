@@ -1,4 +1,4 @@
-# ChatGuard 1.0.1
+# ChatGuard 2.0.0
 
 A client-side Fabric chat moderation helper. It flags messages for human review and does not
 send commands, punish players, mute players, or submit reports.
@@ -27,6 +27,9 @@ supports ordinary Fabric client mods for Minecraft 26.2.
 - Custom filter list, trusted username list, category toggles, and persistent settings.
 - Keeps the newest 2,000 flags.
 - Suppresses duplicate sender/message pairs received within five seconds.
+- Detects rapid chat bursts (6+ messages in 4 seconds) and repeated identical messages (3+ within 8 seconds).
+- Plays an in-game alert sound when a new message is flagged; sound and spam detection can be toggled in Settings.
+- Includes built-in profanity filters for common F-, B-, D-, S-, and C-word variants; these flag messages for review and do not censor or delete chat.
 
 ## Build with GitHub Actions (phone-friendly)
 
@@ -76,6 +79,3 @@ equivalent config directory).
   the detector.
 - Standalone core checks do not prove Minecraft integration or OneClient runtime compatibility.
   Those require a successful Gradle build and an in-game test.
-\n\nFilter policy: ordinary profanity (including common swear words) is not included in built-in rules. Hate speech, threats, bullying, sexual-content terms, and custom filters remain configurable.\n
-
-Version 1.2 additions: per-player chat flood and repeated-message detection, spam toggle, sound-alert toggle, and refreshed dark moderation panel. Sound uses the game's UI note-block notification. Ordinary profanity remains excluded from built-in word rules.
